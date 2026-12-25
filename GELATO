@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GELATO — Магазин мороженого</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8f0;
+  color: #392d32;
+}
+header {
+  background: #f5cbd2;
+  padding: 22px;
+  text-align: center;
+}
+header h1 {
+  font-family: Georgia, serif;
+  letter-spacing: 5px;
+  color: #963c5b;
+}
+nav {
+  padding: 15px;
+  text-align: center;
+}
+nav a {
+  margin: 12px;
+  color: #963c5b;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #f8e4dc;
+}
+.hero h2 {
+  font: 48px Georgia, serif;
+}
+button {
+  background: #963c5b;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+section {
+  padding: 35px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 18px #00000010;
+}
+.card .emoji {
+  font-size: 75px;
+}
+.price {
+  color: #963c5b;
+  font-weight: bold;
+}
+.cart {
+  background: #f5e4df;
+  padding: 20px;
+  border-radius: 18px;
+}
+footer {
+  background: #392d32;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GELATO</h1>
+  <p>Маленькое счастье в каждой ложке 🍦</p>
+</header>
+
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#catalog">Каталог</a>
+  <a href="#cart">Корзина</a>
+</nav>
+
+<div class="hero" id="home">
+  <h2>Время для мороженого!</h2>
+  <p>Натуральные ингредиенты. Невероятные вкусы.</p>
+  <a href="#catalog"><button>Выбрать мороженое</button></a>
+</div>
+
+<section id="catalog">
+  <h2>Наш каталог 🍨</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<section id="cart">
+  <h2>Моя корзина 🛒</h2>
+  <div class="cart" id="cartItems">
+    Корзина пока пуста.
+  </div>
+  <h3 id="total">Итого: 0 сум</h3>
+  <button onclick="checkout()">Оформить заказ</button>
+</section>
+
+<footer>
+  <h2>GELATO</h2>
+  <p>Делаем каждый день слаще ❤️</p>
+  <p>Ташкент | 10:00–22:00</p>
+</footer>
+
+<script>
+const iceCream = [
+  {name:"Ванильное облако",price:25000,emoji:"🍦"},
+  {name:"Клубничная мечта",price:27000,emoji:"🍓"},
+  {name:"Шоколадный рай",price:30000,emoji:"🍫"},
+  {name:"Фисташковый сад",price:32000,emoji:"🍨"},
+  {name:"Манговое солнце",price:29000,emoji:"🥭"},
+  {name:"Печенье и крем",price:31000,emoji:"🍪"}
+];
+
+let cart = [];
+
+function showProducts() {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  iceCream.forEach((item,index) => {
+    container.innerHTML += `
+      <div class="card">
+        <div class="emoji">${item.emoji}</div>
+        <h3>${item.name}</h3>
+        <p class="price">${item.price.toLocaleString("ru-RU")} сум</p>
+        <button onclick="addToCart(${index})">
+          Добавить в корзину
+        </button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(index) {
+  cart.push(iceCream[index]);
+  showCart();
+}
+
+function showCart() {
+  const container = document.getElementById("cartItems");
+  const total = document.getElementById("total");
+
+  if(cart.length === 0) {
+    container.innerHTML = "Корзина пока пуста.";
+    total.innerHTML = "Итого: 0 сум";
+    return;
+  }
+
+  container.innerHTML = cart.map((item,index) => `
+    <p>
+      ${item.emoji} ${item.name} —
+      ${item.price.toLocaleString("ru-RU")} сум
+      <button onclick="removeItem(${index})">Удалить</button>
+    </p>
+  `).join("");
+
+  const sum = cart.reduce((a,item) => a + item.price,0);
+  total.innerHTML = "Итого: " + sum.toLocaleString("ru-RU") + " сум";
+}
+
+function removeItem(index) {
+  cart.splice(index,1);
+  showCart();
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Сначала добавьте мороженое в корзину!");
+    return;
+  }
+
+  alert("Спасибо за заказ! ❤️ Это демонстрационный магазин.");
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
